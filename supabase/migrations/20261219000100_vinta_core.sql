@@ -5,7 +5,7 @@
 
 begin;
 
-create extension if not exists pgcrypto with schema extensions;
+-- gen_random_uuid() is built into supported PostgreSQL versions; no extension needed.
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
