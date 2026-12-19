@@ -157,4 +157,4 @@ grant select on public.groups to authenticated;
 grant select on public.group_memberships to authenticated;
 -- Intentionally no direct authenticated/anon grants on invitations.
 
-commit();
+COMMIT;
