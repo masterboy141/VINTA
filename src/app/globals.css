@@ -4,12 +4,13 @@
 
 :root {
   color-scheme: dark;
-  --background: #070707;
-  --foreground: #e8e6e2;
-  --muted: #898783;
-  --panel: #10100f;
-  --line: #292724;
-  --signal: #c33b32;
+  --background: #080b11;
+  --foreground: #edf1f8;
+  --muted: #929baa;
+  --panel: #101621;
+  --line: #273142;
+  --signal: #4778f5;
+  --signal-bright: #6d93ff;
 }
 
 * { box-sizing: border-box; }
@@ -17,38 +18,32 @@ html, body { min-height: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--foreground);
-  background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(130, 28, 24, .13), transparent 42%),
-    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.014) 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px;
-  font-family: Arial, Helvetica, sans-serif;
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: .12;
-  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 4px);
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(39, 82, 173, .17), transparent 34%),
+    radial-gradient(ellipse at 12% 78%, rgba(25, 48, 88, .12), transparent 38%),
+    var(--background);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 button, input { font: inherit; }
-::selection { background: rgba(195,59,50,.4); color: white; }
-.vinta-mono { font-family: "Courier New", Courier, monospace; }
-.vinta-panel { background: rgba(15, 15, 14, .88); border: 1px solid rgba(255,255,255,.09); }
-.vinta-red { color: #d45a50; }
-.vinta-border { border-color: rgba(255,255,255,.11); }
+::selection { background: rgba(71,120,245,.38); color: white; }
+.vinta-mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+.vinta-panel { background: rgba(16, 22, 33, .88); border: 1px solid rgba(174,190,220,.13); }
+.vinta-blue { color: #82a4ff; }
+.vinta-border { border-color: rgba(174,190,220,.14); }
 .vinta-grain { position: relative; isolation: isolate; }
 .vinta-grain::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: .12;
+  opacity: .045;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
-@keyframes signal-pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-.signal-pulse { animation: signal-pulse 2.8s ease-in-out infinite; }
+@keyframes signal-pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+.signal-pulse { animation: signal-pulse 3.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
