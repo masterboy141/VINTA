@@ -16,15 +16,18 @@ export async function GET() {
   }
 
   try {
+    // Supabase publishable keys are sent as the apikey header. Do not
+    // impersonate a user session by putting this key in Authorization.
     const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/`, {
       method: "GET",
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      headers: { apikey: key },
       cache: "no-store",
     });
 
     if (!response.ok) {
+      // Return only the HTTP status. Avoid exposing gateway internals or secrets.
       return NextResponse.json(
-        { connected: false, status: "supabase_rejected_request", message: `Supabase responded with HTTP ${response.status}. Check the project URL and publishable key.` },
+        { connected: false, status: "supabase_rejected_request", message: `Supabase responded with HTTP ${response.status}. Verify the project URL and publishable key in .env.local.` },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
     }
