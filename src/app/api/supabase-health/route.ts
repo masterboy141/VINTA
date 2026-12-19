@@ -16,24 +16,24 @@ export async function GET() {
   }
 
   try {
-    // Supabase publishable keys are sent as the apikey header. Do not
-    // impersonate a user session by putting this key in Authorization.
-    const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/`, {
+    // The Auth health endpoint is suitable for checking that the project URL
+    // and publishable key are accepted. The PostgREST root/OpenAPI endpoint
+    // may require a secret key and is not a valid publishable-key test.
+    const response = await fetch(`${url.replace(/\/$/, "")}/auth/v1/health`, {
       method: "GET",
       headers: { apikey: key },
       cache: "no-store",
     });
 
     if (!response.ok) {
-      // Return only the HTTP status. Avoid exposing gateway internals or secrets.
       return NextResponse.json(
-        { connected: false, status: "supabase_rejected_request", message: `Supabase responded with HTTP ${response.status}. Verify the project URL and publishable key in .env.local.` },
+        { connected: false, status: "supabase_auth_rejected_request", message: `Supabase Auth health check returned HTTP ${response.status}. Verify the project URL and publishable key.` },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
     }
 
     return NextResponse.json(
-      { connected: true, status: "reachable", message: "VINTA can reach the Supabase project. Database schema and user permissions have not been configured yet." },
+      { connected: true, status: "auth_api_reachable", message: "Supabase Auth accepts the project publishable key. Database access and table permissions still need a separate RLS-protected query test." },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch {
